@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PahnFond Hub ♡</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Caveat:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue-deep: #1a3a5c;
+      --blue-mid: #2d6a9f;
+      --blue-light: #5b9bd5;
+      --blue-pale: #deeaf8;
+      --blue-ghost: #f0f6fd;
+      --accent: #3a7fc1;
+      --white: #ffffff;
+      --text-dark: #0f2340;
+      --text-mid: #2d5480;
+      --text-soft: #7aa3c8;
+      --border: #c8ddf0;
+      --card-bg: #fafdff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blue-ghost);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--blue-ghost);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--blue-light);
+      border-radius: 3px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(240, 246, 253, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-logo span {
+      color: var(--blue-mid);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-mid);
+      transition: color .2s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--blue-mid);
+    }
+
+    .nav-links a.active {
+      border-bottom: 2px solid var(--blue-mid);
+      padding-bottom: 2px;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: .8rem;
+      align-items: center;
+    }
+
+    .nav-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-mid);
+      font-size: 1.1rem;
+      transition: color .2s;
+      padding: 4px;
+    }
+
+    .nav-icons button:hover {
+      color: var(--blue-mid);
+    }
+
+    /* Search overlay */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10, 28, 50, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 120px;
+    }
+
+    .search-overlay.active {
+      display: flex;
+    }
+
+    .search-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      width: 90%;
+      max-width: 540px;
+      box-shadow: 0 24px 64px rgba(10, 28, 50, .25);
+      animation: fadeDown .25s ease;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      background: var(--blue-ghost);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--blue-light);
+    }
+
+    .search-results {
+      margin-top: 14px;
+    }
+
+    .search-result-item {
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-result-item:hover {
+      background: var(--blue-pale);
+    }
+
+    .search-result-item .sr-badge {
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      padding: 3px 8px;
+      border-radius: 50px;
+      flex-shrink: 0;
+    }
+
+    .search-result-item .sr-title {
+      font-size: .88rem;
+      color: var(--text-dark);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #deeaf8 0%, #c5d9f0 30%, #ddeeff 65%, #f0f6fd 100%);
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 60px 5%;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 62% 50%, rgba(91, 155, 213, .28) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '♡ ♡ ♡ ♡ ♡';
+      position: absolute;
+      top: 22px;
+      right: 8%;
+      font-size: 1rem;
+      color: rgba(45, 106, 159, .15);
+      letter-spacing: 1.2rem;
+      pointer-events: none;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      animation: fadeUp .7s ease both;
+    }
+
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 600;
+      color: var(--blue-deep);
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+
+    .hero-text .tagline {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--text-mid);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-text .tagline span {
+      color: var(--blue-light);
+    }
+
+    .hero-quote {
+      position: absolute;
+      right: calc(42% + 32px);
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: var(--text-soft);
+      text-align: right;
+      line-height: 1.55;
+    }
+
+    .hero-photo-placeholder {
+      position: absolute;
+      right: 5%;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      background: linear-gradient(160deg, #b8d4f0 0%, #8fb8e0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-photo-placeholder .photo-hint {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: rgba(26, 58, 92, .45);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-photo-placeholder .photo-hint svg {
+      display: block;
+      margin: 0 auto 8px;
+      opacity: .35;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-mid);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      padding: 13px 26px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 28px;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 18px rgba(45, 106, 159, .35);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(26, 58, 92, .4);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--blue-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--blue-mid);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-outline:hover {
+      background: var(--blue-mid);
+      color: #fff;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-sm:hover {
+      background: var(--blue-deep);
+      transform: translateY(-1px);
+    }
+
+    /* ── SECTIONS SHARED ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: '♡';
+      color: var(--blue-mid);
+    }
+
+    .view-all {
+      font-size: .82rem;
+      color: var(--blue-mid);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+      transition: gap .2s;
+    }
+
+    .view-all:hover {
+      gap: 8px;
+    }
+
+    /* ── PAGE SECTIONS (SPA) ── */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeUp .45s ease both;
+    }
+
+    /* ── MAIN GRID ── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── NEWS SECTION ── */
+    .news-section {
+      padding: 48px 5% 48px 5%;
+      border-right: 1px solid var(--border);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+      animation: fadeUp .6s ease both;
+    }
+
+    .news-card:nth-child(2) {
+      animation-delay: .1s;
+    }
+
+    .news-card:nth-child(3) {
+      animation-delay: .2s;
+    }
+
+    .news-card:nth-child(4) {
+      animation-delay: .3s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(45, 106, 159, .15);
+    }
+
+    .news-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #c8ddf0, #a8c8e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .news-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .news-card-img .img-hint {
+      font-family: 'Caveat', cursive;
+      font-size: .85rem;
+      color: rgba(26, 58, 92, .4);
+    }
+
+    .news-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--blue-mid);
+      color: #fff;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 50px;
+    }
+
+    .news-card-body {
+      padding: 14px 14px 16px;
+    }
+
+    .news-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .95rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .news-card-body p {
+      font-size: .78rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-date {
+      font-size: .72rem;
+      color: var(--text-soft);
+      letter-spacing: .02em;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(10, 28, 50, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+      animation: fadeDown .3s ease;
+      box-shadow: 0 32px 80px rgba(10, 28, 50, .25);
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 260px;
+      background: linear-gradient(135deg, #c8ddf0, #8fb8e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-img .img-hint {
+      font-family: 'Caveat', cursive;
+      color: rgba(26, 58, 92, .4);
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      padding: 28px 28px 24px;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .modal-body h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .modal-body p {
+      font-size: .88rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .modal-date {
+      font-size: .75rem;
+      color: var(--text-soft);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .9);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background: var(--blue-pale);
+    }
+
+    .modal-wrapper {
+      position: relative;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      padding: 48px 32px;
+    }
+
+    .about-card {
+      background: var(--blue-ghost);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .about-card h2 {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .about-card h2::after {
+      content: '♡';
+      color: var(--blue-mid);
+    }
+
+    .about-photo-placeholder {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .about-photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-photo-placeholder::after {
+      content: '♡';
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-size: 1.5rem;
+      color: rgba(26, 58, 92, .3);
+    }
+
+    .about-photo-placeholder .photo-hint {
+      font-family: 'Caveat', cursive;
+      font-size: .95rem;
+      color: rgba(26, 58, 92, .4);
+      text-align: center;
+    }
+
+    .about-card p {
+      font-size: .83rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .about-card p strong {
+      color: var(--blue-mid);
+      font-weight: 600;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--blue-deep);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: .83rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(10, 28, 50, .3);
+      z-index: 1000;
+      transition: transform .3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── LOWER GRID ── */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .lower-card {
+      padding: 40px 5%;
+      border-right: 1px solid var(--border);
+    }
+
+    .lower-card:last-child {
+      border-right: none;
+    }
+
+    /* couple works */
+    .couple-work-item {
+      display: flex;
+      gap: 0;
+      background: var(--blue-ghost);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 16px;
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+
+    .couple-work-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(45, 106, 159, .15);
+    }
+
+    .couple-work-poster {
+      position: relative;
+      width: 120px;
+      height: 160px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .couple-work-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-year {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .poster-hint {
+      font-family: 'Caveat', cursive;
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .35);
+      text-align: center;
+      padding: 8px;
+    }
+
+    .couple-work-info {
+      padding: 16px;
+    }
+
+    .couple-work-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .couple-work-info p {
+      font-size: .78rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    /* individual works */
+    .individual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .individual-card {
+      background: var(--blue-ghost);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .individual-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(45, 106, 159, .12);
+    }
+
+    .individual-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #b8d4f0, #8fb8e0);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .individual-avatar .av-hint {
+      font-size: .6rem;
+      color: rgba(26, 58, 92, .4);
+      font-family: 'Caveat', cursive;
+    }
+
+    .individual-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .95rem;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .individual-card ul {
+      list-style: none;
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    .individual-card ul li {
+      font-size: .75rem;
+      color: var(--text-soft);
+      padding: 2px 0;
+    }
+
+    .individual-card ul li::before {
+      content: '• ';
+      color: var(--blue-light);
+    }
+
+    .link-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--blue-mid);
+      text-decoration: none;
+      margin-top: 10px;
+      transition: gap .2s;
+      cursor: pointer;
+    }
+
+    .link-blue:hover {
+      gap: 8px;
+    }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .gallery-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #c8ddf0, #a8c8e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform .2s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-cell:hover {
+      transform: scale(1.04);
+    }
+
+    .gallery-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-cell .g-hint {
+      font-family: 'Caveat', cursive;
+      font-size: .75rem;
+      color: rgba(26, 58, 92, .4);
+    }
+
+    .gallery-cell .g-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 58, 92, .45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .gallery-cell:hover .g-overlay {
+      opacity: 1;
+    }
+
+    .gallery-cell .g-overlay span {
+      color: #fff;
+      font-size: 1.4rem;
+    }
+
+    /* gallery lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(5, 15, 28, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      object-fit: contain;
+      animation: fadeDown .3s ease;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .15);
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, .25);
+    }
+
+    .lightbox-placeholder {
+      color: rgba(255, 255, 255, .4);
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 48px 5% 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+      align-items: start;
+    }
+
+    .footer-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: var(--blue-deep);
+      line-height: 1.3;
+    }
+
+    .footer-newsletter h4 {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .footer-newsletter p {
+      font-size: .8rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .email-row {
+      display: flex;
+    }
+
+    .email-row input {
+      flex: 1;
+      padding: 11px 16px;
+      border: 1.5px solid var(--border);
+      border-right: none;
+      border-radius: 50px 0 0 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .83rem;
+      background: var(--blue-ghost);
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .email-row input:focus {
+      border-color: var(--blue-light);
+    }
+
+    .email-row button {
+      background: var(--blue-mid);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 0 50px 50px 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .83rem;
+      font-weight: 500;
+      transition: background .2s;
+    }
+
+    .email-row button:hover {
+      background: var(--blue-deep);
+    }
+
+    .footer-social h4 {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--blue-ghost);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, transform .15s;
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: .9rem;
+    }
+
+    .social-icon:hover {
+      background: var(--blue-mid);
+      color: #fff;
+      border-color: var(--blue-mid);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-bottom p {
+      font-size: .75rem;
+      color: var(--text-soft);
+      letter-spacing: .04em;
+    }
+
+    /* ── ABOUT PAGE ── */
+    .about-page {
+      background: var(--white);
+      padding: 56px 5%;
+    }
+
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .about-hero-img {
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .about-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-hero-img .photo-hint {
+      font-family: 'Caveat', cursive;
+      color: rgba(26, 58, 92, .4);
+      font-size: 1.1rem;
+    }
+
+    .about-hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--blue-deep);
+      margin-bottom: 16px;
+    }
+
+    .about-hero-text p {
+      font-size: .92rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .profile-card {
+      background: var(--blue-ghost);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+    }
+
+    .profile-card .profile-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      /* square box (important) */
+      border-radius: 16px;
+      overflow: hidden;
+      /* hides overflow so image stays inside */
+      margin-bottom: 20px;
+    }
+
+    .profile-card .profile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* KEY: fills box, may crop edges */
+      display: block;
+    }
+
+    .profile-card .profile-img .photo-hint {
+      font-family: 'Caveat', cursive;
+      color: rgba(26, 58, 92, .4);
+      font-size: 1rem;
+    }
+
+    .profile-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+
+    .profile-card .role {
+      font-size: .78rem;
+      color: var(--blue-mid);
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .profile-card p {
+      font-size: .83rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── WORKS PAGE ── */
+    .works-page {
+      background: var(--white);
+      padding: 56px 5%;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .work-card {
+      background: var(--blue-ghost);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(45, 106, 159, .18);
+    }
+
+    .work-card-poster {
+      aspect-ratio: 2/3;
+      background: linear-gradient(160deg, #1a3a5c 0%, #2d6a9f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-card-poster .poster-hint {
+      font-family: 'Caveat', cursive;
+      color: rgba(255, 255, 255, .3);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    .work-card-body {
+      padding: 16px;
+    }
+
+    .work-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .work-card-body p {
+      font-size: .78rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .work-tag {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      font-size: .62rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 50px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .works-filter {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      cursor: pointer;
+      transition: all .2s;
+      font-weight: 500;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--blue-mid);
+      color: #fff;
+      border-color: var(--blue-mid);
+    }
+
+    /* ── GALLERY PAGE ── */
+    .gallery-page {
+      background: var(--white);
+      padding: 56px 5%;
+    }
+
+    .gallery-full-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .gallery-full-cell {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c8ddf0, #a8c8e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform .2s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-full-cell:nth-child(5n+1) {
+      grid-column: span 2;
+      aspect-ratio: 2/1;
+    }
+
+    .gallery-full-cell:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-full-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-full-cell .g-hint {
+      font-family: 'Caveat', cursive;
+      font-size: .8rem;
+      color: rgba(26, 58, 92, .4);
+    }
+
+    .gallery-full-cell .g-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 58, 92, .45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .gallery-full-cell:hover .g-overlay {
+      opacity: 1;
+    }
+
+    .gallery-full-cell .g-overlay span {
+      color: #fff;
+      font-size: 1.8rem;
+    }
+
+    /* ── MUSIC GRID ── */
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 8px;
+    }
+
+    .music-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .music-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(45, 106, 159, .16);
+    }
+
+    .music-embed {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      display: block;
+      background: #0a1929;
+    }
+
+    .music-card-body {
+      padding: 18px 20px 20px;
+    }
+
+    .music-card-body .music-tag {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    .music-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .music-card-body p {
+      font-size: .8rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    .music-card-body .music-who {
+      margin-top: 10px;
+      font-size: .72rem;
+      color: var(--blue-mid);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .music-card-body .music-who::before {
+      content: '♡';
+    }
+
+    @media (max-width: 900px) {
+      .music-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── LOADING SKELETON ── */
+    .skeleton {
+      background: linear-gradient(90deg, #e8f0f8 25%, #d8e8f5 50%, #e8f0f8 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 8px;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .skeleton-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .skeleton-img {
+      aspect-ratio: 4/3;
+    }
+
+    .skeleton-body {
+      padding: 14px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      margin-bottom: 8px;
+    }
+
+    .skeleton-line.short {
+      width: 60%;
+    }
+
+    /* ── NEWS FULL PAGE ── */
+    .news-full-page {
+      background: var(--white);
+      padding: 56px 5%;
+    }
+
+    .news-full-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── DARK MODE ── */
+    body.dark {
+      --blue-ghost: #0a1929;
+      --white: #0f2236;
+      --card-bg: #0d1e32;
+      --border: #1e3a5a;
+      --text-dark: #e0edf8;
+      --text-mid: #90b8d8;
+      --text-soft: #5a8aaa;
+      --blue-pale: #1a3a5c;
+      --blue-ghost: #0a1929;
+    }
+
+    body.dark nav {
+      background: rgba(10, 25, 41, 0.95);
+    }
+
+    body.dark .about-card,
+    body.dark .individual-card,
+    body.dark .couple-work-item,
+    body.dark .profile-card,
+    body.dark .work-card {
+      background: #0d1e32;
+    }
+
+    body.dark footer {
+      background: #0f2236;
+    }
+
+    body.dark .gallery-cell,
+    body.dark .hero {
+      filter: brightness(.85);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lower-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo-placeholder {
+        display: none;
+      }
+
+      .hero-quote {
+        display: none;
+      }
+
+      .about-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .profiles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-full-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-full-cell:nth-child(5n+1) {
+        grid-column: span 1;
+        aspect-ratio: 1;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#" onclick="showPage('home')">PahnFond Hub <span>♡</span></a>
+    <ul class="nav-links">
+      <li><a class="active" onclick="showPage('home')" id="nav-home">Home</a></li>
+      <li><a onclick="showPage('news')" id="nav-news">News</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a onclick="showPage('works')" id="nav-works">Works</a></li>
+      <li><a onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button title="Search" onclick="toggleSearch()">🔍</button>
+      <button title="Toggle theme" onclick="toggleDark()" id="themeBtn">🌙</button>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay" onclick="closeSearchOutside(event)">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search news, works…" oninput="doSearch(this.value)" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- NEWS MODAL -->
+  <div class="modal-overlay" id="newsModal" onclick="closeModalOutside(event)">
+    <div class="modal modal-wrapper">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-img" id="modalImg"><span class="img-hint">Photo</span></div>
+      <div class="modal-body">
+        <span class="modal-badge" id="modalBadge">News</span>
+        <h2 id="modalTitle">Title</h2>
+        <p id="modalContent">Content</p>
+        <span class="modal-date" id="modalDate">Date</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightboxBtn()">✕</button>
+    <div id="lightboxContent"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════ HOME PAGE ════════════════════════════════════════ -->
+  <div class="page active" id="page-home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>PahnFond</h1>
+        <p class="tagline">Your daily dose of PahnFond <span>♡</span></p>
+        <a href="#" class="btn-primary" onclick="showPage('news'); return false;">Latest Updates &nbsp;→</a>
+      </div>
+      <p class="hero-quote">We used to<br>pray for times<br>like this.</p>
+      <div class="hero-photo-placeholder">
+        <div class="photo-hint">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            style="color:#1a3a5c">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          Photo goes here
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <div class="main-grid">
+      <div class="news-section" id="news">
+        <div class="section-header">
+          <span class="section-title">Latest News</span>
+          <a href="#" class="view-all" onclick="showPage('news'); return false;">View all news &nbsp;→</a>
+        </div>
+        <div class="news-grid" id="homeNewsContainer">
+          <!-- skeleton -->
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-line"></div>
+              <div class="skeleton skeleton-line short"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-line"></div>
+              <div class="skeleton skeleton-line short"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-line"></div>
+              <div class="skeleton skeleton-line short"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-line"></div>
+              <div class="skeleton skeleton-line short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="about-card">
+          <h2>About the Couple</h2>
+          <div class="about-photo-placeholder">
+            <img src="images/25pf.jpg" alt="PahnFond">
+          </div>
+          <strong>Pahn Pathitta Pornchumroenrut</strong> and <strong>Fond Natticha Chantaravareelekha</strong> — two
+          beautiful souls who captured our hearts with their unforgettable chemistry.<br><br>
+          This is a space dedicated to them, their journey, and all the special moments we cherish together.
+          </p>
+          <a href="#" class="btn-outline" onclick="showPage('about'); return false;">Learn more about them &nbsp;→</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOWER GRID -->
+    <div class="lower-grid">
+      <div class="lower-card">
+        <div class="section-header"><span class="section-title">Couple Works</span></div>
+        <div class="couple-work-item" onclick="showPage('works')">
+          <div class="couple-work-poster">
+            <img src="images/wuas.jpg" alt="Wish Upon A Star Poster">
+            <span class="poster-year">2026</span>
+          </div>
+          <div class="couple-work-info">
+            <h3>Wish Upon A Star (2026)</h3>
+            <p>Their first series together that started it all — and stole millions of hearts worldwide.</p>
+            <span class="btn-sm">View more &nbsp;→</span>
+          </div>
+        </div>
+      </div>
+      <div class="lower-card">
+        <div class="section-header"><span class="section-title">Individual Works</span></div>
+        <div style="padding:24px 0;text-align:center">
+          <div style="font-family:'Caveat',cursive;font-size:1.1rem;color:var(--text-soft);line-height:1.8">
+            Individual works coming soon ♡<br>
+            <span style="font-size:.85rem">Stay tuned for Pahn & Fond's solo projects</span>
+          </div>
+          <a href="#" class="link-blue" style="margin-top:16px;justify-content:center"
+            onclick="showPage('works'); return false;">Go to Works &nbsp;→</a>
+        </div>
+      </div>
+      <div class="lower-card">
+        <div class="section-header"><span class="section-title">Gallery</span></div>
+        <div class="gallery-grid" id="homeGalleryContainer">
+          <div class="gallery-cell" onclick="openLightbox(null)">
+            <div class="g-overlay"><span>⤢</span></div><span class="g-hint">Photo</span>
+          </div>
+          <div class="gallery-cell" onclick="openLightbox(null)">
+            <div class="g-overlay"><span>⤢</span></div><span class="g-hint">Photo</span>
+          </div>
+          <div class="gallery-cell" onclick="openLightbox(null)">
+            <div class="g-overlay"><span>⤢</span></div><span class="g-hint">Photo</span>
+          </div>
+          <div class="gallery-cell" onclick="openLightbox(null)">
+            <div class="g-overlay"><span>⤢</span></div><span class="g-hint">Photo</span>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:14px;">
+          <a href="#" class="link-blue" onclick="showPage('gallery'); return false;">View full gallery &nbsp;→</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-home -->
+
+  <!-- ════════════════════════════════════════ NEWS PAGE ════════════════════════════════════════ -->
+  <div class="page" id="page-news">
+    <div class="news-full-page">
+      <div class="section-header">
+        <span class="section-title" style="font-size:.9rem">All News</span>
+      </div>
+      <div class="news-full-grid" id="allNewsContainer">
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line short"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line short"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line short"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ ABOUT PAGE ════════════════════════════════════════ -->
+  <div class="page" id="page-about">
+    <div class="about-page">
+      <div class="about-hero">
+        <div class="about-hero-img">
+          <img src="https://ibnsyeeocukusucfgprs.supabase.co/storage/v1/object/public/gallery/25pf.jpg"
+            alt="PahnFond" />
+        </div>
+        <div class="about-hero-text">
+          <h1>Pahn &amp; Fond</h1>
+          <p>Pahn Pathitta Pornchumroenrut and Fond Natticha Chantaravareelekha are Thai actresses under GMMTV who are
+            gaining attention as an emerging GL pairing.</p>
+          <p>Known together as <strong style="color:var(--blue-mid)">PahnFond</strong> — the duo has quickly built a
+            growing fanbase drawn to their chemistry and on-screen potential. They are set to star in the upcoming GL
+            series <em>Wish Upon A Star</em> marking an important step in their rise within the Thai GL scene</p>
+          <p> As they begin this new chapter, fans continue to support their journey through events, appearances, and
+            future projects.</p>
+        </div>
+      </div>
+      <div class="section-header"><span class="section-title" style="font-size:.9rem">The Two of Them</span></div>
+      <div class="profiles-grid">
+        <div class="profile-card">
+          <div class="profile-img">
+            <img src="images/pahn.png" alt="Pahn Pathitta">
+          </div>
+          <h2>Pahn Pathitta</h2>
+          <div class="role">Pahn · Actress</div>
+          <p>"Pahn" Pathitta Pornchumroenrut is a Thai beauty YouTuber and actor under GMMTV (จีเอ็มเอ็มทีวี). She
+            studies at Chulalongkorn University's Faculty of Communication Arts and, in addition to Thai, speaks,
+            English, Japanese and Korean.</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-img">
+            <img src="images/fond.png" alt="Fond Natticha">
+          </div>
+          <h2>Fond Natticha</h2>
+          <div class="role">Fond · Actress · Singer</div>
+          <p>"Fond" Natticha Chantaravareelekha is a Thai singer and actress under GMMTV (จีเอ็มเอ็มทีวี). She was a
+            member of the girl group QRRA (คาร์ร่า), originally a BNK48 sub-unit and later under Independent Records (
+            อินดิเพนเด้นท์ เรคคอร์ด) until December 2025 when the group disbanded. She was a second-generation member of
+            BNK48 (บีเอ็นเคโฟร์ตีเอต) from 2018 to April 30, 2024.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ WORKS PAGE ════════════════════════════════════════ -->
+  <div class="page" id="page-works">
+    <div class="works-page">
+      <div class="section-header"><span class="section-title" style="font-size:.9rem">All Works</span></div>
+      <div class="works-filter">
+        <button class="filter-btn active" onclick="filterWorks('all', this)">All</button>
+        <button class="filter-btn" onclick="filterWorks('couple', this)">Couple Works</button>
+        <button class="filter-btn" onclick="filterWorks('music', this)">🎵 Music</button>
+      </div>
+      <!-- Series / Films grid -->
+      <div class="works-grid" id="worksContainer"></div>
+      <!-- Music section -->
+      <div id="musicSection" style="display:none">
+        <div class="music-grid" id="musicContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ GALLERY PAGE ════════════════════════════════════════ -->
+  <div class="page" id="page-gallery">
+    <div class="gallery-page">
+      <div class="section-header"><span class="section-title" style="font-size:.9rem">Gallery</span></div>
+      <div class="gallery-full-grid" id="fullGalleryContainer">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (always visible) -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Thank you for loving<br>Pahn and Fond. ♡</div>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Subscribe to get the latest news and updates delivered to your inbox!</p>
+        <div class="email-row">
+          <input type="email" id="emailInput" placeholder="Your email" />
+          <button onclick="handleSubscribe()">Subscribe</button>
+        </div>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" class="social-icon" title="Twitter/X">𝕏</a>
+          <a href="#" class="social-icon" title="Instagram">📸</a>
+          <a href="#" class="social-icon" title="YouTube">▶</a>
+          <a href="#" class="social-icon" title="TikTok">♪</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PahnFond Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+    const supabase = createClient(
+      'https://ibnsyeeocukusucfgprs.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlibnN5ZWVvY3VrdXN1Y2ZncHJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc1NTkxNjksImV4cCI6MjA5MzEzNTE2OX0.xWfLXeCeuXvQ6-cI-tM9282JXg7XRCkJoo-1G1Q0tnI'
+    )
+
+    window._supabase = supabase
+    window._allNews = []
+
+    // ── BADGE COLOR MAP ──
+    const badgeColors = {
+      event: '#2d6a9f', interview: '#5a4a8a', update: '#3a7a6a',
+      news: '#2d6a9f', default: '#2d6a9f'
+    }
+
+    function getBadgeColor(category) {
+      return badgeColors[(category || '').toLowerCase()] || badgeColors.default
+    }
+
+    // ── NEWS CARD HTML ──
+    function newsCardHtml(item, extraClass = '') {
+      const cat = item.category || item.type || 'News'
+      const color = getBadgeColor(cat)
+      const imgContent = item.image
+        ? `<img src="${item.image}" alt="${item.title}" onerror="this.style.display='none'">`
+        : `<span class="img-hint">Photo</span>`
+      return `
+        <div class="news-card ..." onclick="openNewsLink('${item.link}')">
+          <div class="news-card-img">
+            <span class="news-badge" style="background:${color}">${cat}</span>
+            ${imgContent}
+          </div>
+          <div class="news-card-body">
+            <h3>${item.title}</h3>
+            <p>${item.content || item.excerpt || ''}</p>
+            <span class="news-date">${item.date || ''}</span>
+          </div>
+        </div>`
+    }
+
+    // ── LOAD NEWS ──
+    async function loadNews() {
+      const { data, error } = await supabase
+        .from('news').select('*').order('id', { ascending: false })
+
+      if (error) {
+        console.error('Error loading news:', error)
+        showFallbackNews()
+        return
+      }
+
+      window._allNews = data || []
+
+      // home (4 cards)
+      const homeContainer = document.getElementById('homeNewsContainer')
+      if (homeContainer) {
+        const slice = data.slice(0, 4)
+        homeContainer.innerHTML = slice.length
+          ? slice.map(i => newsCardHtml(i)).join('')
+          : fallbackNewsHtml()
+      }
+
+      // all news page
+      const allContainer = document.getElementById('allNewsContainer')
+      if (allContainer) {
+        allContainer.innerHTML = data.length
+          ? data.map(i => newsCardHtml(i)).join('')
+          : fallbackNewsHtml()
+      }
+    }
+
+    function fallbackNewsHtml() {
+      const fallback = [
+        { title: 'PahnFond Upcoming Couple Event Announced!', content: 'Get ready! Pahn and Fond will be meeting fans very soon — details on the special fan meet to come.', date: 'April 29, 2026', category: 'Event' },
+        { title: 'Exclusive Interview: Pahn & Fond', content: 'In a recent interview, Pahn and Fond talked about their journey and what being PahnFond means to them.', date: 'April 27, 2026', category: 'Interview' },
+        { title: 'PahnFond New Series Update', content: 'New behind-the-scenes photos from the set just dropped — and they look amazing together!', date: 'April 25, 2026', category: 'Update' },
+        { title: 'Pahn Attends Brand Event in Bangkok', content: 'Pahn Pathitta was recently spotted at a brand event in Bangkok looking stunning as ever.', date: 'April 23, 2026', category: 'News' },
+      ]
+      window._allNews = fallback
+      return fallback.map(i => newsCardHtml(i)).join('')
+    }
+
+    function showFallbackNews() {
+      const h = fallbackNewsHtml()
+      const hc = document.getElementById('homeNewsContainer')
+      const ac = document.getElementById('allNewsContainer')
+      if (hc) hc.innerHTML = h
+      if (ac) ac.innerHTML = h
+    }
+
+    // ── OPEN NEWS MODAL ──
+    window.openNewsModal = function (item) {
+      document.getElementById('modalTitle').textContent = item.title || ''
+      document.getElementById('modalContent').textContent = item.content || item.excerpt || ''
+      document.getElementById('modalDate').textContent = item.date || ''
+      const badge = document.getElementById('modalBadge')
+      const cat = item.category || item.type || 'News'
+      badge.textContent = cat
+      badge.style.background = getBadgeColor(cat)
+      badge.style.color = '#fff'
+      const imgEl = document.getElementById('modalImg')
+      imgEl.innerHTML = item.image
+        ? `<img src="${item.image}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`
+        : `<span class="img-hint">Photo</span>`
+      document.getElementById('newsModal').classList.add('active')
+      document.body.style.overflow = 'hidden'
+    }
+
+    window.closeModal = function () {
+      document.getElementById('newsModal').classList.remove('active')
+      document.body.style.overflow = ''
+    }
+
+    window.closeModalOutside = function (e) {
+      if (e.target === document.getElementById('newsModal')) closeModal()
+    }
+
+    window.openNewsLink = function (link) {
+      if (!link) return
+
+      // remove tracking params like ?s=20
+      const cleanLink = link.split('?')[0]
+
+      window.open(cleanLink, '_blank')
+    }
+
+    // ── SUBSCRIBE ──
+    window.handleSubscribe = async function () {
+      const email = document.getElementById('emailInput').value.trim()
+      if (!email || !email.includes('@')) { showToast('Please enter a valid email ♡'); return }
+
+      // try supabase subscribers table (graceful if missing)
+      try {
+        await supabase.from('subscribers').insert([{ email }])
+      } catch (e) { }
+
+      document.getElementById('emailInput').value = ''
+      showToast('Subscribed! Thank you ♡')
+    }
+
+    // ── SEARCH ──
+    window.doSearch = function (q) {
+      const results = document.getElementById('searchResults')
+      if (!q.trim()) { results.innerHTML = ''; return }
+      const matches = window._allNews.filter(n =>
+        window.doSearch = function (q) {
+          clearTimeout(searchTimeout)
+          searchTimeout = setTimeout(() => {
+            // your existing logic
+          }, 200)
+        }
+          (n.title || '').toLowerCase().includes(q.toLowerCase()) ||
+        (n.content || '').toLowerCase().includes(q.toLowerCase())
+      )
+      if (!matches.length) { results.innerHTML = '<div style="padding:10px 14px;font-size:.85rem;color:var(--text-soft)">No results found.</div>'; return }
+      results.innerHTML = matches.slice(0, 6).map(n => `
+        <div class="search-result-item" onclick="searchOpen(${JSON.stringify(n).replace(/"/g, '&quot;')})">
+          <span class="sr-badge">${n.category || 'News'}</span>
+          <span class="sr-title">${n.title}</span>
+        </div>`).join('')
+    }
+
+    window.searchOpen = function (item) {
+      toggleSearch()
+      openNewsModal(item)
+    }
+
+    // ── GALLERY (placeholder cells) ──
+    async function renderGallery() {
+      const homeContainer = document.getElementById("homeGalleryContainer");
+      const fullContainer = document.getElementById("fullGalleryContainer");
+
+      console.log("Gallery function running...");
+
+      const { data, error } = await supabase
+        .from("gallery")
+        .select("*");
+
+      console.log("Supabase response:", data, error);
+
+      if (error) {
+        console.error("Gallery error:", error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        console.log("No images found in Supabase");
+        return;
+      }
+
+      // HOME PREVIEW (4 images)
+      if (homeContainer) {
+        homeContainer.innerHTML = data.slice(0, 4).map(item => `
+      <div class="gallery-cell" onclick="showPage('gallery')">
+        <img src="${item.image_url}" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    `).join("");
+      } else {
+        console.log("homeGalleryContainer NOT FOUND");
+      }
+
+      // FULL GALLERY
+      if (fullContainer) {
+        fullContainer.innerHTML = data.map(item => `
+      <div class="gallery-full-cell" onclick="openLightbox('${item.image_url}')">
+        <img src="${item.image_url}" />
+      </div>
+    `).join("");
+      } else {
+        console.log("fullGalleryContainer NOT FOUND");
+      }
+    }
+
+    // ── WORKS DATA ──
+    const worksData = [
+      {
+        title: 'คืนนั้นฉันมองเห็นดาวด้วยตาเปล่า Wish upon a star',
+        subtitle: 'GMMTV 2026',
+        youtubeId: 'gniuiRNJh10',
+        who: ['couple'],
+        tag: 'Couple Works',
+        desc: 'Their couple project for GMMTV 2026 — a beautiful title that already has fans wishing on every star.',
+      },
+    ]
+
+    const musicData = [
+      {
+        title: 'ยิ่งห้ามยิ่งยุ (YHYU)',
+        subtitle: 'Mirrr — Official MV',
+        youtubeId: 'JMztb3E36Is',
+        who: 'Pahn & Fond',
+        tag: 'Music Video',
+        desc: 'Pahn and Fond star in this official music video for Mirrr\'s "ยิ่งห้ามยิ่งยุ (YHYU)" — proving their chemistry shines beyond the screen.',
+      },
+    ]
+
+    window._worksData = worksData
+    window._musicData = musicData
+
+    window.filterWorks = function (filter, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'))
+      btn.classList.add('active')
+
+      const worksGrid = document.getElementById('worksContainer')
+      const musicSec = document.getElementById('musicSection')
+
+      if (filter === 'music') {
+        worksGrid.style.display = 'none'
+        musicSec.style.display = 'block'
+        renderMusic()
+      } else {
+        worksGrid.style.display = 'grid'
+        musicSec.style.display = 'none'
+        const filtered = filter === 'all' ? worksData : worksData.filter(w => w.who.includes(filter))
+        renderWorks(filtered)
+      }
+    }
+
+    function renderWorks(data) {
+      const c = document.getElementById('worksContainer')
+      if (!c) return
+      if (!data.length) {
+        c.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0;font-family:'Caveat',cursive;font-size:1.2rem;color:var(--text-soft)">Nothing here yet ♡</div>`
+        return
+      }
+      c.innerHTML = data.map(w => `
+        <div class="work-card">
+          <iframe class="music-embed"
+            src="https://www.youtube.com/embed/${w.youtubeId}?rel=0&modestbranding=1"
+            title="${w.title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <div class="work-card-body">
+            <span class="work-tag">${w.tag}</span>
+            <h3>${w.title}</h3>
+            <p style="font-size:.78rem;color:var(--text-soft);margin-top:4px">${w.subtitle}</p>
+            <p style="margin-top:8px">${w.desc}</p>
+          </div>
+        </div>`).join('')
+    }
+
+    function renderMusic() {
+      const c = document.getElementById('musicContainer')
+      if (!c) return
+      c.innerHTML = musicData.map(m => `
+        <div class="music-card">
+          <iframe class="music-embed"
+            src="https://youtube.com/embed/JMztb3E36Is?si=rQWafJeTLmPcVv2I"
+            title="${m.title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <div class="music-card-body">
+            <span class="music-tag">${m.tag}</span>
+            <h3>${m.title}</h3>
+            <p>${m.desc}</p>
+            <div class="music-who">${m.who}</div>
+          </div>
+        </div>`).join('')
+    }
+
+    // ── LIGHTBOX ──
+    window.openLightbox = function (src) {
+      const lb = document.getElementById('lightbox')
+      const content = document.getElementById('lightboxContent')
+      lb.classList.add('active')
+      document.body.style.overflow = 'hidden'
+      content.innerHTML = src
+        ? `<img class="lightbox-img" src="${src}" alt="Gallery">`
+        : `<div class="lightbox-placeholder" style="font-family:'Caveat',cursive;font-size:1.4rem">Photo goes here ♡</div>`
+    }
+
+    window.closeLightbox = function (e) {
+      if (e.target === document.getElementById('lightbox')) closeLightboxBtn()
+    }
+    window.closeLightboxBtn = function () {
+      document.getElementById('lightbox').classList.remove('active')
+      document.body.style.overflow = ''
+    }
+
+    // ── PAGE NAVIGATION ──
+    window.showPage = function (page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'))
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'))
+      document.getElementById('page-' + page).classList.add('active')
+      const navEl = document.getElementById('nav-' + page)
+      if (navEl) navEl.classList.add('active')
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      if (page === 'works') {
+        document.getElementById('worksContainer').style.display = 'grid'
+        document.getElementById('musicSection').style.display = 'none'
+        document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0))
+        renderWorks(worksData)
+      }
+      if (page === 'gallery') renderGallery()
+      if (page === 'news') {
+        const ac = document.getElementById('allNewsContainer')
+        if (ac && window._allNews.length) {
+          ac.innerHTML = window._allNews.map(i => newsCardHtml(i)).join('')
+        }
+      }
+    }
+
+    // ── DARK MODE ──
+    window.toggleDark = function () {
+      document.body.classList.toggle('dark')
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'
+    }
+
+    // ── SEARCH TOGGLE ──
+    window.toggleSearch = function () {
+      document.getElementById('searchOverlay').classList.toggle('active')
+      if (document.getElementById('searchOverlay').classList.contains('active')) {
+        document.getElementById('searchInput').focus()
+        document.getElementById('searchResults').innerHTML = ''
+        document.getElementById('searchInput').value = ''
+      }
+    }
+    window.closeSearchOutside = function (e) {
+      if (e.target === document.getElementById('searchOverlay')) toggleSearch()
+    }
+
+    // ── TOAST ──
+    window.showToast = function (msg) {
+      const t = document.getElementById('toast')
+      t.textContent = msg
+      t.classList.add('show')
+      setTimeout(() => t.classList.remove('show'), 3000)
+    }
+
+    // ── KEYBOARD ESC ──
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal()
+        closeLightboxBtn()
+        if (document.getElementById('searchOverlay').classList.contains('active')) toggleSearch()
+      }
+    })
+
+    // ── INIT ──
+    loadNews()
+    renderWorks(worksData)
+    renderMusic()
+    renderGallery()
+
+  </script>
+</body>
+
+</html>
